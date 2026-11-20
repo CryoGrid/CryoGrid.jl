@@ -60,7 +60,7 @@ function Hydrology.hydraulicconductivity(water::WaterBalance{<:RichardsEq{RF,<:V
         I_ice = impedencefactor(water, θw, θwi);
         # van Genuchten formulation of hydraulic conductivity; see van Genuchten (1980) and Westermann et al. (2022).
         # we use `complex` types here to permit illegal state values which may occur for adaptive solving schemes
-        kw = abs(kw_sat*I_ice*sqrt(complex(θw/θsat))*(1 - complex(1 - complex(θw/θsat)^(n/(n+1)))^((n-1)/n))^2)
+        kw = abs(kw_sat*I_ice*sqrt(complex(θw/θsat))*(1 - complex(1 - complex(θw/θsat)^(n/(n-1)))^((n-1)/n))^2)
         return kw
     end
 end
