@@ -59,6 +59,7 @@ Base.@kwdef mutable struct CryoGridIntegratorOptions{Tt,Tsaveat,Ttstops}
     save_everystep::Bool = true
     just_hit_tstop::Bool = false
     stop_at_next_tstop::Bool = true
+    verbose::Bool = true
 end
 
 mutable struct CryoGridIntegrator{Talg,Tu,Tt,Tp,Topts,Tsol,Tcache} <: SciMLBase.AbstractODEIntegrator{Talg,true,Tu,Tt}
