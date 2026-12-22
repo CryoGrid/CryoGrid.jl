@@ -17,7 +17,7 @@ function Interpolated1D(
     stripunits=true,
     interp_modes...)
     ts = convert_t.(dims(forcingdata, Ti))
-    interpolants = map(forcingdata) do data
+    interpolants = DimensionalData.maplayers(forcingdata) do data
         @assert length(size(data)) == 1 "Interpolated1D only supports forcing data with a single dimension"
         data = stripunits ? ustrip.(data) : data
         interp = get(interp_modes, data.name, default_interp_mode)
