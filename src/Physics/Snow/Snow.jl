@@ -8,7 +8,6 @@ using CryoGrid.Hydrology
 using CryoGrid.Numerics
 using CryoGrid.Utils
 
-using IfElse
 using ModelParameters
 using Statistics
 using Unitful

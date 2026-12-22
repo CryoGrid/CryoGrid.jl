@@ -8,7 +8,6 @@ using Base: @inbounds, @propagate_inbounds
 using ComponentArrays
 using DimensionalData: AbstractDimArray, DimArray, Dim, At, dims, Z
 using Flatten
-using IfElse
 using Interpolations
 using IntervalSets
 using LinearAlgebra

@@ -10,7 +10,6 @@ using Adapt
 using ComponentArrays
 using Dates
 using DimensionalData
-using IfElse
 using IntervalSets
 using LinearAlgebra
 using Unitful

@@ -203,7 +203,7 @@ Differentiable implementation of heaviside step function, i.e:
 
 ``h(x) = \\begin{cases} 1 & x ≥ 0 \\\\ 0 & x < 0 \\end{cases}``
 """
-heaviside(x) = IfElse.ifelse(x >= zero(x), one(x), zero(x))
+heaviside(x) = ifelse(x >= zero(x), one(x), zero(x))
 
 """
     logistic(x)
@@ -212,7 +212,7 @@ Numerically stable logistic function.
 
 ``σ(x) = \\begin{cases} \\frac{1}{1+\\exp(-x)} & x ≥ 0 \\\\ \\frac{\\exp(x)}{1+\\exp(x)} & x < 0 \\end{cases}``
 """
-logistic(x) = IfElse.ifelse(x >= zero(x), 1 / (1 + exp(-x)), exp(x) / (1 + exp(x)))
+logistic(x) = ifelse(x >= zero(x), 1 / (1 + exp(-x)), exp(x) / (1 + exp(x)))
 
 """
     logit(x)
@@ -239,7 +239,7 @@ Numerically stable softplus inverse function. True domain is (0,∞) but inputs 
 clamped to (ϵ,∞) for numerical convenience, making the effective domain
 (-∞,∞).
 """
-softplusinv(x) = let x = clamp(x, eps(), Inf); IfElse.ifelse(x > 34, x, log(exp(x)-1)) end
+softplusinv(x) = let x = clamp(x, eps(), Inf); ifelse(x > 34, x, log(exp(x)-1)) end
 
 # convenience functions to make composition easier, e.g:
 # sqrt ∘ plusone == x -> sqrt(x. + 1.0)

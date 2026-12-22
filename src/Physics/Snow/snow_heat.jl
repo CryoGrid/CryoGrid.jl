@@ -31,7 +31,7 @@ Heat.thermalconductivity(snow::Snowpack, state, i) = thermalconductivity(snow.pa
 
 function Heat.enthalpyinv(::Snowpack, heat::HeatBalance{<:EnthalpyBased}, H, θwi, C, L)
     T_f = H / C
-    T = IfElse.ifelse(
+    T = ifelse(
         H < zero(θwi),
         # Case 1: H < 0 -> frozen
         T_f,

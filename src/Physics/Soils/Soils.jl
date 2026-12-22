@@ -6,7 +6,6 @@ using CryoGrid.Hydrology
 using CryoGrid.Numerics
 using CryoGrid.Utils
 
-using IfElse
 using IntervalSets
 using ForwardDiff
 using ModelParameters

@@ -21,7 +21,7 @@ function (limiter::MaxDelta)(
     lower_limit_factor=limiter.lower_limit_factor,
     upper_limit_factor=limiter.upper_limit_factor,
 )
-    dtmax = IfElse.ifelse(
+    dtmax = ifelse(
         sign(du) > 0,
         upper_limit_factor*(upper_limit - u) / du,
         -lower_limit_factor*(u - lower_limit) / du,

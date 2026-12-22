@@ -69,7 +69,7 @@ function evapotranspirative_fluxes!(
     # I guess we just ignore the flux at the lower boundary here... it will either be set
     # by the next layer or default to zero if no evapotranspiration occurs in the next layer.
     @inbounds for i in eachindex(cells(state.grid))
-        fᵢ = IfElse.ifelse(f_norm > zero(f_norm), state.f_et[i] / f_norm, 0.0)
+        fᵢ = ifelse(f_norm > zero(f_norm), state.f_et[i] / f_norm, 0.0)
         state.jw_ET[i] -= fᵢ * Q_ET
     end
 end

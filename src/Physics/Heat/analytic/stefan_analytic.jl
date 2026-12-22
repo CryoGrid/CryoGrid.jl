@@ -100,7 +100,7 @@ function (sol::StefanSolution)(x, t)
         x_m = stefan_boundary(x0, t0, λ, α_l, t);
         T_l = stefan_temperature_liquid(T_l, T_m, λ, α_l, x0, t0, x, t)
         T_s = stefan_temperature_solid(T_s, T_m, λ, α_s, α_l, x0, t0, x, t)
-        IfElse.ifelse(x >= x_m, uconvert(u"°C", T_s), uconvert(u"°C", T_l))
+        ifelse(x >= x_m, uconvert(u"°C", T_s), uconvert(u"°C", T_l))
     end
 end
 function SciMLBase.solve(prob::StefanProblem, alg=NonlinearSolve.SimpleNewtonRaphson(); p=prob.p, x0=prob.x0, t0=prob.t0)

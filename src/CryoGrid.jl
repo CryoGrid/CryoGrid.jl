@@ -36,7 +36,6 @@ using Base: @propagate_inbounds
 using ComponentArrays
 using ConstructionBase
 using Dates
-using IfElse
 using LinearAlgebra
 using ModelParameters
 using Reexport
@@ -50,7 +49,6 @@ import Interpolations
 @reexport using DiffEqBase
 @reexport using DiffEqCallbacks
 @reexport using DimensionalData
-@reexport using IfElse
 @reexport using IntervalSets
 @reexport using ModelParameters
 @reexport using Setfield: @set, @set!
