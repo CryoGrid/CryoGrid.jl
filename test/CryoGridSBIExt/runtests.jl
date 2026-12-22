@@ -39,8 +39,8 @@ end
     alt_profile_observable = ActiveLayerThicknessObservable(:alt, tspan)
     forward_prob = SimulatorForwardProblem(prob, T_profile_observable, alt_profile_observable; p = [])
     forward_sol = solve(forward_prob, Euler(), dt=120.0)
-    model_Ts = SBI.getvalue(T_profile_observable)
-    model_alt = SBI.getvalue(alt_profile_observable)
+    model_Ts = SBI.get_observable(forward_sol, :Ts)
+    model_alt = SBI.get_observable(forward_sol, :alt)
     @test size(model_Ts) == (5,365*2)
     @test size(model_alt) == (2,)
 end
