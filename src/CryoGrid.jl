@@ -58,8 +58,6 @@ import Interpolations
 @reexport using Unitful
 @reexport using UnPack
 
-using SciMLBase: intervals # resolve name collision
-
 export Interpolations
 
 # Common types and methods
