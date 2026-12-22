@@ -75,7 +75,7 @@ RecursiveArrayTools = "2, 3, 4"
 Reexport = "1"
 Requires = "1"
 ReverseDiff = "1"
-SciMLBase = "1, 2, 3.55"
+SciMLBase = "1, 2, 3"
 Setfield = "0.8,1"
 SimulationBasedInference = "0.2, 0.3"
 SpecialFunctions = "2"
@@ -88,7 +88,7 @@ UnPack = "1"
 Unitful = "1"
 julia = "1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13"
 
-[extesnions]
+[extensions]
 CryoGridSBIExt = ["SimulationBasedInference"]
 
 [extras]
