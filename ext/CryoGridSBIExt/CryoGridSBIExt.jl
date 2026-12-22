@@ -1,6 +1,10 @@
 module CryoGridSBIExt
 
-using ..SimulationBasedInference
+@static if VERSION < v"1.9"
+    using ..SimulationBasedInference  # included from CryoGrid via Requires
+else
+    using SimulationBasedInference
+end
 
 using CryoGrid
 

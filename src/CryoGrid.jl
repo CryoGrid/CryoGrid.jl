@@ -140,11 +140,13 @@ Parameters = (
 )
 
 function __init__()
-    # SimulationBasedInference extension
-    @require SimulationBasedInference="78927d98-f421-490e-8789-96b006983a5c" begin
-        using .SimulationBasedInference
-        include("../ext/CryoGridSBIExt/CryoGridSBIExt.jl")
-        @reexport using .CryoGridSBIExt
+    # SimulationBasedInference extension (Julia < 1.9 only; newer versions use the package extension)
+    @static if VERSION < v"1.9"
+        @require SimulationBasedInference="78927d98-f421-490e-8789-96b006983a5c" begin
+            using .SimulationBasedInference
+            include("../ext/CryoGridSBIExt/CryoGridSBIExt.jl")
+            @reexport using .CryoGridSBIExt
+        end
     end
 end
 

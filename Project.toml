@@ -69,13 +69,12 @@ LoopVectorization = "0.12"
 ModelParameters = "0.3, 0.4"
 NCDatasets = "0.12, 0.13, 0.14"
 NonlinearSolve = "4"
-OrdinaryDiffEq = "6"
 PreallocationTools = "1"
 RecursiveArrayTools = "2, 3, 4"
 Reexport = "1"
 Requires = "1"
 ReverseDiff = "1"
-SciMLBase = "1, 2, 3"
+SciMLBase = "2, 3"
 Setfield = "0.8,1"
 SimulationBasedInference = "0.2, 0.3"
 SpecialFunctions = "2"
@@ -90,14 +89,3 @@ julia = "1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12"
 
 [extensions]
 CryoGridSBIExt = ["SimulationBasedInference"]
-
-[extras]
-BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
-InteractiveUtils = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
-OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
-Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
-SimulationBasedInference = "78927d98-f421-490e-8789-96b006983a5c"
-Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
-
-[targets]
-test = ["BenchmarkTools", "OrdinaryDiffEq", "InteractiveUtils", "SimulationBasedInference", "Test", "Plots"]
