@@ -23,7 +23,7 @@ include("CryoGridSBIExt/runtests.jl")
 # the actual model output is not verified!
 @testset "Examples" begin
     # get examples project directory
-    examples_dir = joinpath(dirname(Base.current_project()), "examples")
+    examples_dir = joinpath(dirname(@__DIR__), "examples")
     @test isdir(examples_dir)
     # to run all examples:
     # test_example_scripts = readdir(examples_dir)
