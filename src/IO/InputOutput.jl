@@ -21,7 +21,7 @@ import Interpolations
 import SciMLBase
 
 # File I/O libraries
-import JSON3
+import JSON
 import NCDatasets as NCD
 
 const INPUT_DIR = "input/"

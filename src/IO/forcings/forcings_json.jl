@@ -19,8 +19,8 @@ forcingunits(::ForcingFormatJSON) = Dict(
 )
 
 function loadforcings(format::ForcingFormatJSON{1}, filename::String, kwargs...)
-    dict = open(filename, "r") do file; JSON3.read(file) end
-    # convert JSON3 dict for data field to Julia dict
+    dict = JSON.parsefile(filename; dicttype=Dict{Symbol,Any})
+    # copy data field into a new Julia dict
     data = Dict(dict[:data]...)
     names = keys(data)
     # get timestamps and then remove from dict
@@ -42,8 +42,8 @@ function loadforcings(format::ForcingFormatJSON{1}, filename::String, kwargs...)
     return Interpolated1D(DimStack((; forcings...)); kwargs...)
 end
 function loadforcings(format::ForcingFormatJSON{2}, filename::String; kwargs...)
-    dict = open(filename, "r") do file; JSON3.read(file) end
-    # convert JSON3 dict for data field to Julia dict
+    dict = JSON.parsefile(filename; dicttype=Dict{Symbol,Any})
+    # copy data field into a new Julia dict
     data = Dict(dict[:data]...)
     names = keys(data)
     # get timestamps
