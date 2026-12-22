@@ -122,6 +122,10 @@ include("problem.jl")
 export CGEuler, CryoGridIntegrator, CryoGridSolution
 include("Solvers/Solvers.jl")
 
+# SimulationBasedInference interface (methods are defined in ext/CryoGridSBIExt)
+export TemperatureProfileObservable, ActiveLayerThicknessObservable, LayerVarObservable, CryoGridPrior
+include("inference.jl")
+
 # Built-in model definitions
 export SoilHeatTile, SamoylovDefault
 include("models.jl")
@@ -145,7 +149,6 @@ function __init__()
         @require SimulationBasedInference="78927d98-f421-490e-8789-96b006983a5c" begin
             using .SimulationBasedInference
             include("../ext/CryoGridSBIExt/CryoGridSBIExt.jl")
-            @reexport using .CryoGridSBIExt
         end
     end
 end

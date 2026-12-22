@@ -20,10 +20,8 @@ import Random
 
 include("utils.jl")
 
-export TemperatureProfileObservable, ActiveLayerThicknessObservable, LayerVarObservable
 include("observables.jl")
 
-export CryoGridPrior
 include("priors.jl")
 
 end

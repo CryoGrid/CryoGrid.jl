@@ -1,9 +1,4 @@
-"""
-    TemperatureProfileObservable(name::Symbol, zs::AbstractVector, t0::DateTime, tsave::AbstractVector{DateTime}; kwargs...)
-
-Create a `SimulatorObservable` that records temperature profiles at depths `zs` over `tspan`.
-"""
-function TemperatureProfileObservable(name::Symbol, zs::AbstractVector, tspan::NTuple{2,DateTime}, p::Period; kwargs...)
+function CryoGrid.TemperatureProfileObservable(name::Symbol, zs::AbstractVector, tspan::NTuple{2,DateTime}, p::Period; kwargs...)
     return SimulatorObservable(
         integrator -> collect(map(getvar(Val{:T}(), Tile(integrator), integrator.u; interp=true), ustrip.(zs))),
         (length(zs),),
@@ -13,12 +8,7 @@ function TemperatureProfileObservable(name::Symbol, zs::AbstractVector, tspan::N
     )
 end
 
-"""
-    ActiveLayerThicknessObservable(name::Symbol, tspan::NTuple{2,DateTime}; samplerate=Hour(12), kwargs...)
-
-Create a `SimulatorObservable` that records annual active layer thickness over `tspan`.
-"""
-function ActiveLayerThicknessObservable(name::Symbol, tspan::NTuple{2,DateTime}; samplerate=Hour(12), kwargs...)
+function CryoGrid.ActiveLayerThicknessObservable(name::Symbol, tspan::NTuple{2,DateTime}; samplerate=Hour(12), kwargs...)
     @assert Date(tspan[2]) - Date(tspan[1]) >= Day(365) "Active layer thickness requires tspan of >= 1 year"
     return SimulatorObservable(
         sample_thawdepth,
@@ -35,12 +25,7 @@ function ActiveLayerThicknessObservable(name::Symbol, tspan::NTuple{2,DateTime};
     )
 end
 
-"""
-    LayerVarObservable(name::Symbol, layername::Symbol, varname::Symbol, grid::Grid, tspan::NTuple{2,DateTime}, p::Period=Day(1); kwargs...)
-
-Create a `SimulatorObservable` for the state variable `varname` defined on `layername`.
-"""
-function LayerVarObservable(name::Symbol, layername::Symbol, varname::Symbol, grid::Grid, tspan::NTuple{2,DateTime}, p::Period=Day(1); kwargs...)
+function CryoGrid.LayerVarObservable(name::Symbol, layername::Symbol, varname::Symbol, grid::Grid, tspan::NTuple{2,DateTime}, p::Period=Day(1); kwargs...)
     return SimulatorObservable(
         integrator -> getproperty(getproperty(getstate(integrator), layername), varname),
         (length(collect(grid)),),

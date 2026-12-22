@@ -11,7 +11,7 @@ function getpriors(ps::CryoGridParams)
     end
 end
 
-function CryoGridPrior(params::CryoGridParams)
+function CryoGrid.CryoGridPrior(params::CryoGridParams)
     params[:prior]  = priors = getpriors(params)
     params[:param_id] = ids = param_ids(params)
     pairs = map(Pair, ids, priors)
