@@ -35,15 +35,26 @@ include("CryoGridSBIExt/runtests.jl")
         "heat_sfcc_samoylov.jl",
         "heat_freeW_lite_implicit.jl",
     ]
+    # scripts that download forcing data from nextcloud.awi.de, which currently returns 403 Forbidden on CI
+    broken_example_scripts = [
+        "heat_freeW_samoylov.jl",
+        "heat_sfcc_samoylov.jl",
+        "heat_freeW_lite_implicit.jl",
+    ]
     for file in test_example_scripts
         @info "Running example script: $file"
         @testset "$file" begin
-            @test try
+            run_example() = try
                 include(joinpath(examples_dir, file))
                 true
             catch ex
                 @error ex
                 false
+            end
+            if file in broken_example_scripts
+                @test_broken run_example()
+            else
+                @test run_example()
             end
         end
     end
